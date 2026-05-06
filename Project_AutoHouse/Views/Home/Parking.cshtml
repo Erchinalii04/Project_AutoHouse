@@ -1,0 +1,43 @@
+﻿@model List<Project_AutoHouse.Models.CarAd>
+@{
+    ViewData["Title"] = "Моят Паркинг";
+}
+
+<div class="container mt-4">
+    <div class="d-flex align-items-center mb-4">
+        <h2 style="font-weight: 800; color: #dc3545;">Моят Паркинг ❤️</h2>
+        <span class="ms-3 badge bg-danger rounded-pill">@Model.Count запазени</span>
+    </div>
+
+    <hr />
+
+    @if (Model.Count == 0)
+    {
+        <div class="text-center p-5">
+            <h4 class="text-muted">Паркингът е празен...</h4>
+            <p>Добавете обяви, които ви харесват, за да ги видите тук.</p>
+            <a href="/Home/Index" class="btn btn-primary">Към обявите</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var car in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="car-card shadow-sm border-0" style="border-radius: 12px; overflow: hidden; background: white;">
+                        <img src="@car.ImageUrl" style="width: 100%; height: 200px; object-fit: cover;" />
+                        <div class="p-3">
+                            <h5 class="fw-bold">@car.Make @car.Model</h5>
+                            <p class="text-muted small">@car.Year г. | 📍 @car.City</p>
+                            <h4 class="text-primary fw-bold">@car.Price.ToString("N0") лв.</h4>
+                            <div class="d-grid mt-3">
+                                <a href="/Home/Details/@car.Id" class="btn btn-outline-primary fw-bold">Виж детайли</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
